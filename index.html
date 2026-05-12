@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veritas | Fake News Detection Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Veritas AI</h1>
+            <p>Advanced keyword-based fake news detection & article verification</p>
+        </header>
+
+        <main class="dashboard">
+            <!-- Analysis Input -->
+            <section class="glass input-section animate-up">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2 style="font-size: 1.5rem; font-weight: 700;">Analyze Text</h2>
+                    <i data-lucide="shield-check" style="color: var(--primary)"></i>
+                </div>
+                <textarea id="newsInput" placeholder="Paste news article content or headlines here for verification..."></textarea>
+                <button id="analyzeBtn" class="btn-primary">
+                    <i data-lucide="zap" size="18"></i>
+                    Run Analysis
+                </button>
+            </section>
+
+            <!-- Results Display -->
+            <section class="glass results-section animate-up" style="animation-delay: 0.1s;">
+                <div class="score-card">
+                    <div class="score-circle" id="scoreCircle">
+                        <span class="score-value" id="trustScore">--</span>
+                        <span class="score-label">Trust Score</span>
+                    </div>
+                    <h3 id="verdictText" style="margin-bottom: 1.5rem; font-size: 1.5rem;">Ready to Analyze</h3>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <span class="metric-value" id="metricSensational">0</span>
+                            <span class="metric-name">Sensational</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-value" id="metricClickbait">0</span>
+                            <span class="metric-name">Clickbait</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-value" id="metricBias">0</span>
+                            <span class="metric-name">Bias</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="findingsContainer" style="padding: 0 1.5rem 1.5rem;">
+                    <!-- Findings will be injected here -->
+                </div>
+            </section>
+
+            <!-- News Feed -->
+            <section class="news-feed animate-up" style="animation-delay: 0.2s;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1rem;">
+                    <div>
+                        <h2 style="font-size: 1.8rem; font-weight: 800;">Global Intelligence</h2>
+                        <p style="color: var(--text-dim);">Live news feed from verified and unverified sources</p>
+                    </div>
+                    <button id="refreshNews" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                        <i data-lucide="refresh-cw" size="14"></i>
+                        Fetch Latest
+                    </button>
+                </div>
+                <div id="newsGrid" class="news-grid">
+                    <!-- News cards will be injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="analysis.js"></script>
+    <script src="api.js"></script>
+    <script src="main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
